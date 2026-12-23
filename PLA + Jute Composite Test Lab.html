@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLA + Jute Composite Test Lab</title>
+<style>
+:root{--bg:#f6f7f3;--card:#fff;--tx:#1d2a1f;--mu:#5d6b60;--ac:#2f7d4f;--ac2:#e7f2ea;--bd:#d9dfd6;--wa:#b4570b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--card:#1b261e;--tx:#e8efe9;--mu:#9bab9f;--ac:#5cc185;--ac2:#223a2a;--bd:#2f4034;--wa:#f0a24f}}
+:root[data-theme="dark"]{--bg:#121a14;--card:#1b261e;--tx:#e8efe9;--mu:#9bab9f;--ac:#5cc185;--ac2:#223a2a;--bd:#2f4034;--wa:#f0a24f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:1.3rem;margin:6px 0 2px}h2{font-size:1.05rem;margin:0 0 8px}
+.sub{color:var(--mu);font-size:.88rem;margin:0 0 12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:20px;font-size:.92rem;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:.8rem;color:var(--mu)}
+input,select{width:100%;margin-top:3px;padding:10px;font-size:1rem;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)}
+button.pri{background:var(--ac);color:#fff;border:0;padding:11px 16px;border-radius:10px;font-size:1rem;cursor:pointer;margin-top:10px}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:.9rem}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.res div{background:var(--ac2);border-radius:10px;padding:10px}
+.res b{display:block;font-size:1.25rem}.res span{font-size:.75rem;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:16px;padding:6px 12px;cursor:pointer}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:3px 0;font-size:.92rem}
+.note{font-size:.8rem;color:var(--wa)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.sec-p{display:none}.sec-p.on{display:block}
+svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>PLA + Jute Composite Test Lab</h1>
+<p class="sub">Plan the mix, measure tensile, flexural and impact tests, and compare jute ratios. Works on phone and laptop.</p>
+<nav id="nav"></nav>
+
+<!-- MIX -->
+<section class="sec-p on" id="p-mix">
+<div class="card"><h2>1. Jute : PLA ratio</h2>
+<div class="chips" id="chips"></div>
+<div class="grid">
+<label>Jute content (wt %)<input id="jw" type="number" min="0" max="60" step="1" value="20"></label>
+<label>Total batch mass (g)<input id="tm" type="number" min="1" value="100"></label>
+<label>PLA density (g/cm³)<input id="dp" type="number" step="0.01" value="1.24"></label>
+<label>Jute density (g/cm³)<input id="dj" type="number" step="0.01" value="1.40"></label>
+</div>
+<div class="res" id="mixres"></div>
+<p class="note">Typical research range: 5–40 wt % jute. Above about 40 % the fibres clump and PLA cannot wet them. Dry jute and PLA (60–80 °C, 4+ h) before mixing.</p></div>
+
+<div class="card"><h2>Expected trend (guide only)</h2>
+<div id="trend"></div>
+<p class="note">Indicative shape from published PLA/natural-fibre studies: stiffness rises with fibre, strength peaks around 20–30 wt %, impact rises slightly. Your own test results below are what count.</p></div>
+
+<div class="card"><h2>How to make the specimens</h2>
+<ol><li>Clean and dry the jute; treat with 5 % NaOH for 1–2 h, wash to neutral pH, dry (better bonding).</li>
+<li>Cut the fibre to 3–10 mm.</li>
+<li>Weigh PLA and jute using the grams above.</li>
+<li>Melt-mix (extruder or hot mixer about 170–180 °C), then compression or injection mould into dog-bone bars.</li>
+<li>Make at least <b>5 specimens per ratio</b> (e.g. 0 %, 10 %, 20 %, 30 %) and condition 48 h before testing.</li></ol></div>
+</section>
+
+<!-- TENSILE -->
+<section class="sec-p" id="p-ten">
+<div class="card"><h2>2. Tensile test (ASTM D638 / ISO 527)</h2>
+<ol><li>Mark the gauge length on the dog-bone; measure width and thickness at the centre.</li>
+<li>Grip in a universal testing machine (UTM); pull at 1–5 mm/min.</li>
+<li>Note the maximum force, the extension at break, and one force/extension pair from the straight early part of the curve.</li></ol>
+<div class="grid">
+<label>Jute wt % of this specimen<input class="jref" type="number" value="20"></label>
+<label>Width (mm)<input id="t_w" type="number" step="0.01" value="10"></label>
+<label>Thickness (mm)<input id="t_t" type="number" step="0.01" value="4"></label>
+<label>Gauge length (mm)<input id="t_l" type="number" step="0.1" value="50"></label>
+<label>Max force (N)<input id="t_f" type="number" value="1800"></label>
+<label>Extension at break (mm)<input id="t_e" type="number" step="0.01" value="1.5"></label>
+<label>Early force F1 (N)<input id="t_f1" type="number" value="400"></label>
+<label>Extension at F1 (mm)<input id="t_e1" type="number" step="0.001" value="0.15"></label></div>
+<button class="pri" id="t_go">Calculate &amp; save</button>
+<div class="res" id="t_res"></div>
+<p class="note">σ = F / (w × t) &nbsp; ε = ΔL / L₀ &nbsp; E = (F1/A) / (ΔL1/L₀). Example numbers are placeholders; replace with your readings.</p></div>
+</section>
+
+<!-- FLEXURAL -->
+<section class="sec-p" id="p-fle">
+<div class="card"><h2>3. Flexural / bending test (ASTM D790)</h2>
+<ol><li>Rest the bar on two supports (span ≈ 16 × thickness).</li>
+<li>Push at the centre at about 2 mm/min until it breaks.</li>
+<li>Note the max force and one force/deflection pair from the straight early part.</li></ol>
+<div class="grid">
+<label>Jute wt % of this specimen<input class="jref" type="number" value="20"></label>
+<label>Support span L (mm)<input id="f_L" type="number" value="64"></label>
+<label>Width b (mm)<input id="f_b" type="number" step="0.01" value="12.7"></label>
+<label>Thickness d (mm)<input id="f_d" type="number" step="0.01" value="4"></label>
+<label>Max force (N)<input id="f_f" type="number" value="90"></label>
+<label>Early force F1 (N)<input id="f_f1" type="number" value="30"></label>
+<label>Deflection at F1 (mm)<input id="f_d1" type="number" step="0.001" value="0.6"></label></div>
+<button class="pri" id="f_go">Calculate &amp; save</button>
+<div class="res" id="f_res"></div>
+<p class="note">σ = 3FL / (2bd²) &nbsp; E = L³·(F1/δ1) / (4bd³)</p></div>
+</section>
+
+<!-- IMPACT -->
+<section class="sec-p" id="p-imp">
+<div class="card"><h2>4. Impact test (Charpy/Izod, ASTM D256 / D6110)</h2>
+<ol><li>Cut a V-notch (2.54 mm deep) in the bar.</li>
+<li>Clamp it, release the pendulum, and read the energy absorbed from the dial.</li>
+<li>Correct for windage/friction if your machine gives a value.</li></ol>
+<div class="grid">
+<label>Jute wt % of this specimen<input class="jref" type="number" value="20"></label>
+<label>Energy absorbed (J)<input id="i_e" type="number" step="0.01" value="0.35"></label>
+<label>Width (mm)<input id="i_w" type="number" step="0.01" value="12.7"></label>
+<label>Thickness (mm)<input id="i_t" type="number" step="0.01" value="10"></label>
+<label>Notch depth (mm)<input id="i_n" type="number" step="0.01" value="2.54"></label></div>
+<button class="pri" id="i_go">Calculate &amp; save</button>
+<div class="res" id="i_res"></div>
+<p class="note">Izod strength = E / width (J/m) &nbsp; Impact strength = E / (width × (thickness − notch)) (kJ/m²)</p></div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec-p" id="p-cmp">
+<div class="card"><h2>5. Compare ratios</h2>
+<label>Property<select id="metric">
+<option value="ts">Tensile strength (MPa)</option><option value="tm">Tensile modulus (GPa)</option><option value="fs">Flexural strength (MPa)</option><option value="fm">Flexural modulus (GPa)</option><option value="is">Impact strength (kJ/m²)</option></select></label>
+<div id="chart"></div>
+<p class="note" id="best"></p></div>
+<div class="card"><h2>Saved readings</h2><div class="tw"><table id="log"></table></div>
+<button class="sec" id="clr" style="margin-top:10px">Clear all</button>
+<button class="sec" id="csv" style="margin-top:10px">Copy as CSV</button></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
+const tabs=[["mix","Mix ratio"],["ten","Tensile"],["fle","Flexural"],["imp","Impact"],["cmp","Compare"]];
+let rows=[];
+try{rows=JSON.parse(localStorage.getItem("plajute")||"[]")}catch(e){rows=[]}
+function save(){try{localStorage.setItem("plajute",JSON.stringify(rows))}catch(e){}}
+function show(k){tabs.forEach(t=>{$("p-"+t[0]).classList.toggle("on",t[0]===k);document.querySelector('[data-t="'+t[0]+'"]').classList.toggle("on",t[0]===k)});if(k==="cmp")draw();window.scrollTo(0,0)}
+$("nav").innerHTML=tabs.map(t=>'<button data-t="'+t[0]+'">'+t[1]+'</button>').join("");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+$("chips").innerHTML=[0,10,20,30,40].map(v=>'<button data-v="'+v+'">'+v+'% jute</button>').join("");
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{$("jw").value=b.dataset.v;mix()});
+const box=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
+
+function mix(){
+ const j=Math.min(Math.max(num("jw"),0),95),T=num("tm"),gj=T*j/100,gp=T-gj,dp=num("dp")||1.24,dj=num("dj")||1.4;
+ const vj=(gj/dj)/((gj/dj)+(gp/dp))*100;
+ $("mixres").innerHTML=box(gp.toFixed(1)+" g","PLA")+box(gj.toFixed(1)+" g","Jute")+box((100-j).toFixed(0)+" : "+j.toFixed(0),"PLA : Jute (wt)")+box(vj.toFixed(1)+" %","Jute by volume");
+ document.querySelectorAll(".jref").forEach(e=>e.value=j);
+ trend(j);
+}
+function trend(j){
+ // indicative relative curves (pure PLA = 100)
+ const f=x=>({st:100+ (x<=25? x*1.2 : 30-(x-25)*2.2), mo:100+x*6, im:100+x*1.5});
+ const pts=[];for(let x=0;x<=40;x+=2)pts.push([x,f(x)]);
+ const W=320,H=150,X=x=>30+x/40*(W-40),mn=80,mx=360,Y=v=>H-15-(v-mn)/(mx-mn)*(H-30);
+ const line=(k,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+pts.map(p=>X(p[0])+","+Y(p[1][k])).join(" ")+'"/>';
+ const cur=f(j);
+ $("trend").innerHTML='<svg viewBox="0 0 '+W+' '+(H+20)+'" role="img" aria-label="Expected trend of strength, stiffness and impact against jute content"><line x1="30" y1="'+(H-15)+'" x2="'+(W-10)+'" y2="'+(H-15)+'" stroke="currentColor" opacity=".3"/>'+
+ line("st","#2f7d4f")+line("mo","#c2602a")+line("im","#3a78b5")+
+ '<line x1="'+X(Math.min(j,40))+'" y1="5" x2="'+X(Math.min(j,40))+'" y2="'+(H-15)+'" stroke="currentColor" stroke-dasharray="3" opacity=".6"/>'+
+ [0,10,20,30,40].map(x=>'<text x="'+X(x)+'" y="'+(H)+'" font-size="9" text-anchor="middle" fill="currentColor">'+x+'%</text>').join("")+
+ '<text x="30" y="'+(H+16)+'" font-size="9" fill="#2f7d4f">● strength</text><text x="120" y="'+(H+16)+'" font-size="9" fill="#c2602a">● stiffness</text><text x="210" y="'+(H+16)+'" font-size="9" fill="#3a78b5">● impact</text></svg>'+
+ '<p class="sub">At '+j.toFixed(0)+'% jute, relative to pure PLA (=100): strength ≈ '+cur.st.toFixed(0)+', stiffness ≈ '+cur.mo.toFixed(0)+', impact ≈ '+cur.im.toFixed(0)+'.</p>';
+}
+["jw","tm","dp","dj"].forEach(i=>$(i).oninput=mix);
+
+function add(type,vals){const j=num_first();rows.push(Object.assign({j,type},vals));save()}
+function num_first(){return parseFloat(document.querySelector(".sec-p.on .jref").value)||0}
+const f2=(v,d=2)=>isFinite(v)?v.toFixed(d):"–";
+
+$("t_go").onclick=()=>{
+ const A=num("t_w")*num("t_t"),L=num("t_l");if(!A||!L){return}
+ const ts=num("t_f")/A,eb=num("t_e")/L*100,tm=(num("t_f1")/A)/(num("t_e1")/L)/1000;
+ $("t_res").innerHTML=box(f2(A,1)+" mm²","Area")+box(f2(ts,1)+" MPa","Tensile strength")+box(f2(tm,2)+" GPa","Modulus")+box(f2(eb,2)+" %","Strain at break");
+ add("tensile",{ts,tm,eb});
+};
+$("f_go").onclick=()=>{
+ const L=num("f_L"),b=num("f_b"),d=num("f_d");if(!L||!b||!d)return;
+ const fs=3*num("f_f")*L/(2*b*d*d),m=num("f_f1")/num("f_d1"),fm=L**3*m/(4*b*d**3)/1000;
+ $("f_res").innerHTML=box(f2(fs,1)+" MPa","Flexural strength")+box(f2(fm,2)+" GPa","Flexural modulus");
+ add("flexural",{fs,fm});
+};
+$("i_go").onclick=()=>{
+ const w=num("i_w"),lig=num("i_t")-num("i_n");if(!w||lig<=0)return;
+ const E=num("i_e"),iz=E/(w/1000),is=E/(w*lig)*1000;
+ $("i_res").innerHTML=box(f2(iz,1)+" J/m","Izod strength")+box(f2(is,2)+" kJ/m²","Impact strength");
+ add("impact",{is,iz});
+};
+
+const names={ts:"Tensile strength (MPa)",tm:"Tensile modulus (GPa)",fs:"Flexural strength (MPa)",fm:"Flexural modulus (GPa)",is:"Impact strength (kJ/m²)"};
+function draw(){
+ const k=$("metric").value,g={};
+ rows.forEach(r=>{if(r[k]!=null){(g[r.j]=g[r.j]||[]).push(r[k])}});
+ const keys=Object.keys(g).map(Number).sort((a,b)=>a-b);
+ if(!keys.length){$("chart").innerHTML='<p class="sub">No readings yet. Run a test and tap Calculate &amp; save.</p>';$("best").textContent=""}
+ else{
+  const av=keys.map(x=>g[x].reduce((a,b)=>a+b,0)/g[x].length),mx=Math.max(...av)*1.15,bw=Math.min(50,260/keys.length);
+  $("chart").innerHTML='<svg viewBox="0 0 320 190" role="img" aria-label="'+names[k]+' by jute content">'+keys.map((x,i)=>{
+   const h=av[i]/mx*130,xx=30+i*(280/keys.length)+8;
+   return '<rect x="'+xx+'" y="'+(150-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="#2f7d4f"/><text x="'+(xx+bw/2)+'" y="'+(145-h)+'" font-size="10" text-anchor="middle" fill="currentColor">'+av[i].toFixed(1)+'</text><text x="'+(xx+bw/2)+'" y="167" font-size="10" text-anchor="middle" fill="currentColor">'+x+'%</text><text x="'+(xx+bw/2)+'" y="180" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">n='+g[x].length+'</text>'}).join("")+'</svg>';
+  const bi=av.indexOf(Math.max(...av));$("best").textContent="Highest average "+names[k]+": "+keys[bi]+"% jute ("+av[bi].toFixed(2)+"). Average several specimens per ratio.";
+ }
+ const h="<tr><th>Jute %</th><th>Test</th><th>Result</th><th></th></tr>";
+ $("log").innerHTML=h+rows.map((r,i)=>'<tr><td>'+r.j+'</td><td>'+r.type+'</td><td>'+Object.keys(r).filter(x=>!["j","type"].includes(x)).map(x=>x+"="+r[x].toFixed(2)).join(", ")+'</td><td><button class="sec" data-d="'+i+'">✕</button></td></tr>').join("");
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.d,1);save();draw()});
+}
+$("metric").onchange=draw;
+$("clr").onclick=()=>{rows=[];save();draw()};
+$("csv").onclick=()=>{const t="jute_wt,test,"+"values\n"+rows.map(r=>r.j+","+r.type+","+Object.keys(r).filter(x=>!["j","type"].includes(x)).map(x=>x+"="+r[x].toFixed(3)).join(" ")).join("\n");
+ try{navigator.clipboard.writeText(t)}catch(e){}};
+show("mix");mix();
+</script>
+</body>
+</html>
